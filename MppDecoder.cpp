@@ -341,7 +341,7 @@ int MppDecoder::decode(const Packet& pkt)
         return decodeJpeg(pkt);
     }
     MppPacket mp;
-    if (pkt.isEnd() || !pkt.buffer) {
+    if (pkt.isEnd()) {
         clog << "mpp packet EOS" << endl;
         RK_ENSURE(mpp_packet_init(&mp, nullptr, 0), {});
         mpp_packet_set_eos(mp);
